@@ -157,10 +157,11 @@ export function startApp(): void {
     padKeys.forEach((b, k) => {
       const d = k + 1;
       const left = Math.max(0, 9 - counts[d]);
-      b.classList.toggle('done', left === 0);
+      // 'done' adı bitiş penceresinin .done stiliyle çakışır.
+      b.classList.toggle('is-complete', left === 0);
       (b.lastElementChild as HTMLElement).textContent = String(left);
       b.setAttribute('aria-label', left === 0 ? `${d}, tamamlandı` : `${d}, ${left} kaldı`);
-      b.disabled = !g || g.finished;
+      b.disabled = !g || g.finished || left === 0;
     });
 
     const playing = !!g && !g.finished;

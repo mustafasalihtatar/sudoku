@@ -431,7 +431,7 @@ button {
 
 .pad {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 6px;
 }
 
@@ -467,7 +467,7 @@ button {
   color: inherit;
 }
 /* 9'u da yerleşen rakam soluklaşır */
-.key.done {
+.key.is-complete {
   opacity: 0.28;
 }
 
@@ -608,9 +608,6 @@ button {
   }
   .side {
     width: 320px;
-  }
-  .pad {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .key {
     min-height: 60px;
