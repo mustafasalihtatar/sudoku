@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0A0A0A" />
+    <meta name="description" content="Teknik tabanlı zorluk dereceli, çevrimdışı çalışan sade bir Sudoku." />
+    <title>Sudoku</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <h1 class="brand">SUDOKU</h1>
+        <div class="meta">
+          <span id="mode-label" class="label"></span>
+          <span id="timer" class="timer" role="timer" aria-label="Geçen süre">00:00</span>
+        </div>
+      </header>
+
+      <nav class="modes" aria-label="Oyun seçimi">
+        <button type="button" class="pill" data-mode="kolay">Kolay</button>
+        <button type="button" class="pill" data-mode="orta">Orta</button>
+        <button type="button" class="pill" data-mode="zor">Zor</button>
+        <button type="button" class="pill" data-mode="usta">Usta</button>
+        <button type="button" class="pill pill-daily" data-mode="daily">Günün</button>
+      </nav>
+
+      <main class="play">
+        <div class="board-wrap">
+          <div id="board" class="board" role="grid" aria-label="Sudoku tahtası" aria-rowcount="9" aria-colcount="9"></div>
+          <p id="loading" class="loading" hidden>Hazırlanıyor…</p>
+        </div>
+
+        <div class="side">
+          <p id="status" class="status" aria-live="polite"></p>
+
+          <div class="tools" role="toolbar" aria-label="Araçlar">
+            <button type="button" class="pill" id="undo" aria-keyshortcuts="Control+Z">Geri al</button>
+            <button type="button" class="pill" id="redo" aria-keyshortcuts="Control+Y">Yinele</button>
+            <button type="button" class="pill" id="erase" aria-keyshortcuts="Backspace">Sil</button>
+            <button type="button" class="pill" id="notes" aria-pressed="false" aria-keyshortcuts="N">Not</button>
+            <button type="button" class="pill" id="hint">İpucu <span id="hint-count" class="count"></span></button>
+          </div>
+
+          <div id="pad" class="pad" role="group" aria-label="Rakamlar"></div>
+
+          <div class="settings">
+            <button type="button" class="pill pill-small" id="errors" aria-pressed="true">Çakışma: göster</button>
+          </div>
+        </div>
+      </main>
+
+      <footer class="foot">
+        <span>1–9 · oklar · ⇧+rakam / N not · Ctrl+Z / Ctrl+Y</span>
+        <span>Çevrimdışı · çerez yok</span>
+      </footer>
+    </div>
+
+    <dialog id="done" class="done" aria-labelledby="done-title">
+      <h2 id="done-title" class="done-title">Çözüldü</h2>
+      <dl class="done-stats">
+        <div><dt>Zorluk</dt><dd id="done-diff"></dd></div>
+        <div><dt>Süre</dt><dd id="done-time"></dd></div>
+        <div><dt>İpucu</dt><dd id="done-hints"></dd></div>
+        <div><dt>En iyi</dt><dd id="done-best"></dd></div>
+      </dl>
+      <p id="done-note" class="done-note"></p>
+      <div class="done-actions">
+        <button type="button" class="pill" id="done-again">Yeni oyun</button>
+        <button type="button" class="pill" id="done-close">Kapat</button>
+      </div>
+    </dialog>
+  </body>
+</html>
